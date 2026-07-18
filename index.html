@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#16213e" />
+    <title>Pixel Agent Command Center</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="command-center">
+      <header class="topbar pixel-panel">
+        <div>
+          <p class="eyebrow">PUNCH WALL RPG · LOCAL STUDIO</p>
+          <h1>PIXEL AGENT HQ</h1>
+        </div>
+        <div class="mission-control">
+          <span class="live-dot"></span>
+          <strong id="active-count">SYNCING…</strong>
+          <span id="clock">--:--:--</span>
+        </div>
+      </header>
+
+      <section class="dashboard-grid">
+        <section class="office pixel-panel" aria-label="Agent office map">
+          <div class="office-heading">
+            <div>
+              <p class="eyebrow">ISOMETRIC WORKSPACE</p>
+              <h2>THE SHIP ROOM</h2>
+            </div>
+            <div class="room-key"><i class="key-working"></i> Working <i class="key-idle"></i> Waiting <i class="key-blocked"></i> Blocked</div>
+          </div>
+
+          <div class="office-map" id="office-map">
+            <button class="desk desk-one selected" data-agent="agent-1">
+              <span class="monitor"><b>&lt;/&gt;</b></span><span class="keyboard"></span><span class="chair"></span>
+              <span class="desk-task">Inventory UI kit generation</span><img class="agent-sprite" src="assets/agent-1.png" alt="Agent 1 pixel character" /><span class="desk-progress" style="--progress:64%" aria-label="Agent 1 progress: 64%"></span>
+              <strong>AGENT 1</strong><small>UI ART</small>
+            </button>
+            <button class="desk desk-two" data-agent="agent-2">
+              <span class="monitor"><b>✦</b></span><span class="keyboard"></span><span class="chair"></span>
+              <span class="desk-task">Fist and pet icon prompt pack</span><img class="agent-sprite" src="assets/agent-2.png" alt="Agent 2 pixel character" /><span class="desk-progress" style="--progress:38%" aria-label="Agent 2 progress: 38%"></span>
+              <strong>AGENT 2</strong><small>ICONS</small>
+            </button>
+            <button class="desk desk-three" data-agent="agent-3">
+              <span class="monitor"><b>▦</b></span><span class="keyboard"></span><span class="chair"></span>
+              <span class="desk-task">Pixel Agent HQ dashboard</span><img class="agent-sprite" src="assets/agent-3.png" alt="Agent 3 pixel character" /><span class="desk-progress" style="--progress:82%" aria-label="Agent 3 progress: 82%"></span>
+              <strong>AGENT 3</strong><small>WEB HQ</small>
+            </button>
+            <button class="desk desk-four" data-agent="agent-4">
+              <span class="desk-task">Coordinate parallel agent work</span><img class="agent-sprite" src="assets/agent-4.png" alt="Codex coordinator pixel character" /><span class="desk-progress" style="--progress:58%" aria-label="Codex progress: 58%"></span>
+              <strong>CODEX</strong><small>COORDINATOR</small>
+            </button>
+          </div>
+        </section>
+
+        <aside class="side-stack">
+          <section class="agent-detail pixel-panel" aria-live="polite">
+            <p class="eyebrow">FOCUSED DESK</p>
+            <div class="agent-title"><span id="agent-avatar" class="avatar cyan">1</span><div><h2 id="agent-name">AGENT 1</h2><p id="agent-role">UI ART SYSTEMS</p></div></div>
+            <div class="status-row"><span id="agent-status" class="state working">WORKING</span><span id="agent-branch">codex/agent-1</span></div>
+            <h3 id="task-title">Inventory UI kit generation</h3>
+            <div class="progress-track"><span id="progress-bar" style="width: 64%"></span></div>
+            <p id="progress-copy" class="progress-copy">64% · 13 UI layers prepared</p>
+            <div class="metric-grid"><div><b id="elapsed">18m</b><span>elapsed</span></div><div><b id="files">16</b><span>files</span></div><div><b id="checks">2/3</b><span>checks</span></div></div>
+            <div class="actions"><button id="pause-button" class="secondary">PAUSE</button><button id="focus-button" class="primary">OPEN TASK</button></div>
+          </section>
+
+          <section class="queue pixel-panel">
+            <div class="section-title"><h2>MISSION QUEUE</h2><span id="queue-count">00</span></div>
+            <ol id="task-queue"></ol>
+          </section>
+        </aside>
+      </section>
+
+      <section class="lower-grid">
+        <section class="activity pixel-panel">
+          <div class="section-title"><h2>ACTIVITY FEED</h2><button id="add-update" class="tiny-button">SYNC NOW</button></div>
+          <ul id="activity-feed"></ul>
+        </section>
+        <section class="release pixel-panel">
+          <p class="eyebrow">INTEGRATION GATE</p><h2 id="release-branch">DEVELOP BRANCH</h2>
+          <div class="release-stat"><b id="release-dirty">—</b><span>worktrees with changes</span></div>
+          <div class="release-stat"><b id="release-sync">—</b><span>last synchronized</span></div>
+          <div class="release-lights"><i></i><i></i><i class="off"></i></div>
+        </section>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

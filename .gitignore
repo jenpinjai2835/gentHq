@@ -1,0 +1,4 @@
+node_modules/
+.railway/
+assets/raw-agent-*.png
+data/agent-snapshot.json

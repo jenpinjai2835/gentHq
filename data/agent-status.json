@@ -1,0 +1,8 @@
+{
+  "agents": {
+    "agent-1": { "task": "Inventory UI kit generation", "progress": 64, "status": "WORKING", "lastUpdated": "2026-07-18T10:00:00+07:00" },
+    "agent-2": { "task": "Fist and pet icon prompt pack", "progress": 38, "status": "WORKING", "lastUpdated": "2026-07-18T10:00:00+07:00" },
+    "agent-3": { "task": "Pixel Agent HQ dashboard", "progress": 76, "status": "WORKING", "lastUpdated": "2026-07-18T10:00:00+07:00" },
+    "agent-4": { "task": "Coordinate parallel agent work", "progress": 58, "status": "WORKING", "lastUpdated": "2026-07-18T10:00:00+07:00" }
+  }
+}

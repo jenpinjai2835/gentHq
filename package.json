@@ -1,0 +1,9 @@
+{
+  "name": "pixel-agent-hq",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "report": "node scripts/report-status.mjs"
+  }
+}
