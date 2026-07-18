@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "start": "node server.mjs",
-    "report": "node scripts/report-status.mjs"
+    "report": "node scripts/report-status.mjs",
+    "test:concurrency": "node scripts/test-concurrent-reports.mjs"
   }
 }

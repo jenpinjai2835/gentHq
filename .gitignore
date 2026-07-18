@@ -2,3 +2,5 @@ node_modules/
 .railway/
 assets/raw-agent-*.png
 data/agent-snapshot.json
+data/task-history.json
+docs/live-agent-run/

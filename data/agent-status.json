@@ -1,8 +1,48 @@
 {
   "agents": {
-    "agent-1": { "task": "Inventory UI kit generation", "progress": 64, "status": "WORKING", "lastUpdated": "2026-07-18T10:00:00+07:00" },
-    "agent-2": { "task": "Fist and pet icon prompt pack", "progress": 38, "status": "WORKING", "lastUpdated": "2026-07-18T10:00:00+07:00" },
-    "agent-3": { "task": "Pixel Agent HQ dashboard", "progress": 76, "status": "WORKING", "lastUpdated": "2026-07-18T10:00:00+07:00" },
-    "agent-4": { "task": "Coordinate parallel agent work", "progress": 58, "status": "WORKING", "lastUpdated": "2026-07-18T10:00:00+07:00" }
+    "agent-1": {
+      "task": "",
+      "progress": 0,
+      "checklist": {
+        "completed": 0,
+        "total": 1
+      },
+      "dependsOn": [],
+      "status": "READY",
+      "lastUpdated": "2026-07-18T05:15:37.011Z"
+    },
+    "agent-2": {
+      "task": "",
+      "progress": 0,
+      "checklist": {
+        "completed": 0,
+        "total": 1
+      },
+      "dependsOn": [],
+      "status": "READY",
+      "lastUpdated": "2026-07-18T05:15:37.280Z"
+    },
+    "agent-3": {
+      "task": "",
+      "progress": 0,
+      "checklist": {
+        "completed": 0,
+        "total": 1
+      },
+      "dependsOn": [],
+      "status": "READY",
+      "lastUpdated": "2026-07-18T05:15:37.654Z"
+    },
+    "agent-4": {
+      "task": "",
+      "progress": 0,
+      "checklist": {
+        "completed": 0,
+        "total": 1
+      },
+      "dependsOn": [],
+      "status": "READY",
+      "lastUpdated": "2026-07-18T05:15:37.938Z"
+    }
   }
 }
