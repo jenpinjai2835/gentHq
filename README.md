@@ -11,6 +11,13 @@ npm start
 
 Open `http://127.0.0.1:4173`. The page refreshes every five seconds and reads the actual Git branch plus changed-file count from the three parallel worktrees.
 
+By default the server resolves Punch Wall worktrees from the sibling `Roblox`
+directory (for example `F:\AgentHQ` -> `F:\Roblox`). If the workspace is moved,
+set `AGENT_HQ_WORKSPACE_ROOT` to the directory containing `PuchWall`,
+and the agent worktrees before starting the server. Individual worktrees can be
+overridden with `AGENT_HQ_AGENT_1_WORKSPACE`,
+`AGENT_HQ_AGENT_2_WORKSPACE`, and `AGENT_HQ_AGENT_3_WORKSPACE`.
+
 For a Railway-hosted dashboard, start this local process with `AGENT_HQ_REMOTE_URL` and `AGENT_HQ_TOKEN` set. It securely pushes a live snapshot to the hosted dashboard every five seconds. The Railway service stores that snapshot on its mounted `/data` volume.
 
 Each Agent reports its current task, checklist, dependency, and state after a meaningful milestone. The CLI sends its update through the dashboard API, so simultaneous reports are serialized safely, history is retained, and dependency transitions are applied exactly once.

@@ -8,7 +8,13 @@ import { execFile as execFileCallback } from "node:child_process";
 
 const execFile = promisify(execFileCallback);
 const dashboardDir = path.dirname(fileURLToPath(import.meta.url));
-const studioDir = path.resolve(dashboardDir, "..", "..", "..");
+// Agent HQ lives beside the Roblox workspace container in the current desktop
+// layout (for example F:\AgentHQ and F:\Roblox). Keep the root overridable so
+// moving the workspace does not silently turn every Git card into
+// "unavailable" again.
+const workspaceRoot = path.resolve(
+  process.env.AGENT_HQ_WORKSPACE_ROOT || path.join(dashboardDir, "..", "Roblox")
+);
 const statusFile = path.resolve(process.env.STATUS_FILE_PATH || path.join(dashboardDir, "data", "agent-status.json"));
 const snapshotFile = path.join(path.dirname(statusFile), "agent-snapshot.json");
 const historyFile = path.join(path.dirname(statusFile), "task-history.json");
@@ -18,10 +24,10 @@ const remoteSyncToken = process.env.AGENT_HQ_TOKEN;
 const port = Number(process.env.PORT || 4173);
 
 const agentConfig = [
-  { id: "agent-1", name: "AGENT 1", role: "", avatar: "1", tone: "cyan", workspace: path.join(studioDir, "PuchWall-parallel") },
-  { id: "agent-2", name: "AGENT 2", role: "", avatar: "2", tone: "violet", workspace: path.join(studioDir, "PuchWall-agent-2") },
-  { id: "agent-3", name: "AGENT 3", role: "", avatar: "3", tone: "gold", workspace: path.join(studioDir, "PuchWall-agent-3") },
-  { id: "agent-4", name: "CODEX", role: "COORDINATOR", avatar: "C", tone: "cyan" }
+  { id: "agent-1", name: "AGENT 1", role: "", avatar: "1", tone: "cyan", workspace: path.resolve(process.env.AGENT_HQ_AGENT_1_WORKSPACE || path.join(workspaceRoot, "PuchWall-qc-client")) },
+  { id: "agent-2", name: "AGENT 2", role: "", avatar: "2", tone: "violet", workspace: path.resolve(process.env.AGENT_HQ_AGENT_2_WORKSPACE || path.join(workspaceRoot, "PuchWall-qc-automation")) },
+  { id: "agent-3", name: "AGENT 3", role: "", avatar: "3", tone: "gold", workspace: path.resolve(process.env.AGENT_HQ_AGENT_3_WORKSPACE || path.join(workspaceRoot, "PuchWall-qc-release")) },
+  { id: "agent-4", name: "CODEX", role: "COORDINATOR", avatar: "C", tone: "cyan", workspace: path.join(workspaceRoot, "PuchWall") }
 ];
 const agentNameById = new Map(agentConfig.map((agent) => [agent.id, agent.name]));
 const validStatuses = new Set(["WORKING", "WAITING", "READY", "PAUSED", "BLOCKED", "IDLE"]);
