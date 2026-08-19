@@ -9,6 +9,12 @@ Run the local dashboard from this directory:
 npm start
 ```
 
+To keep it running without an extra terminal window:
+
+```powershell
+npm run start:hidden
+```
+
 Open `http://127.0.0.1:4173`. The page refreshes every five seconds and reads the actual Git branch plus changed-file count from the three parallel worktrees.
 
 By default the server resolves Punch Wall worktrees from the sibling `Roblox`

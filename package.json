@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "start": "node server.mjs",
+    "start:hidden": "powershell -ExecutionPolicy Bypass -File scripts/start-local-hidden.ps1",
     "report": "node scripts/report-status.mjs",
     "test:concurrency": "node scripts/test-concurrent-reports.mjs"
   }
